@@ -1,10 +1,8 @@
-
 public class Loan {
     private LibraryItem item;
     private Member member;
     private int borrowDay;
     private int dueDay;
-
     public Loan(LibraryItem item, Member member, int borrowDay) {
         this.item = item;
         this.member = member;
@@ -31,7 +29,7 @@ public class Loan {
     public int getDaysLate(int today) {
         return Math.max(0, today - dueDay);
     }
-
+    
     public boolean isOverdue(int today) {
         return today > dueDay;
     }
