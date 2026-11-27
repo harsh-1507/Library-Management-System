@@ -1,0 +1,8 @@
+OK
+OK
+OK due on day 14
+B1|BOOK|ON_LOAN|S1
+OK today is day 20
+B1|S1|6|12
+OK fine 12
+B1|BOOK|AVAILABLE

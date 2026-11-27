@@ -1,0 +1,59 @@
+ADD_BOOK|B1|Book One|Author
+ADD_BOOK|B2|Book Two|Author
+ADD_BOOK|B3|Book Three|Author
+ADD_BOOK|B4|Book Four|Author
+ADD_BOOK|B5|Book Five|Author
+ADD_BOOK|B6|Book Six|Author
+ADD_BOOK|B7|Book Seven|Author
+ADD_BOOK|B8|Book Eight|Author
+ADD_BOOK|B9|Book Nine|Author
+ADD_BOOK|B10|Book Ten|Author
+ADD_BOOK|B11|Book Eleven|Author
+ADD_BOOK|B12|Book Twelve|Author
+ADD_BOOK|B13|Book Thirteen|Author
+ADD_BOOK|B14|Book Fourteen|Author
+ADD_BOOK|B15|Book Fifteen|Author
+ADD_BOOK|B16|Book Sixteen|Author
+ADD_BOOK|B17|Book Seventeen|Author
+ADD_BOOK|B18|Book Eighteen|Author
+ADD_BOOK|B19|Book Nineteen|Author
+ADD_BOOK|B20|Book Twenty|Author
+ADD_BOOK|B21|Book Twenty-One|Author
+ADD_BOOK|B22|Book Twenty-Two|Author
+ADD_BOOK|B23|Book Twenty-Three|Author
+ADD_BOOK|B24|Book Twenty-Four|Author
+ADD_BOOK|B25|Book Twenty-Five|Author
+ADD_BOOK|B26|Book Twenty-Six|Author
+ADD_BOOK|B27|Book Twenty-Seven|Author
+ADD_BOOK|B28|Book Twenty-Eight|Author
+ADD_BOOK|B29|Book Twenty-Nine|Author
+ADD_BOOK|B30|Book Thirty|Author
+ADD_BOOK|B31|Book Thirty-One|Author
+ADD_BOOK|B32|Book Thirty-Two|Author
+ADD_BOOK|B33|Book Thirty-Three|Author
+ADD_BOOK|B34|Book Thirty-Four|Author
+ADD_BOOK|B35|Book Thirty-Five|Author
+ADD_BOOK|B36|Book Thirty-Six|Author
+ADD_BOOK|B37|Book Thirty-Seven|Author
+ADD_BOOK|B38|Book Thirty-Eight|Author
+ADD_BOOK|B39|Book Thirty-Nine|Author
+ADD_BOOK|B40|Book Forty|Author
+ADD_MEMBER|S1|Student|STUDENT
+ADD_MEMBER|ST1|Staff|STAFF
+ADD_MEMBER|F1|Faculty|FACULTY
+BORROW|S1|B1
+BORROW|S1|B2
+BORROW|S1|B3
+BORROW|S1|B4
+BORROW|ST1|B5
+BORROW|ST1|B6
+BORROW|ST1|B7
+BORROW|ST1|B8
+BORROW|ST1|B9
+BORROW|F1|B10
+BORROW|F1|B11
+BORROW|F1|B12
+BORROW|F1|B13
+BORROW|F1|B14
+BORROW|F1|B15
+BORROW|F1|B16

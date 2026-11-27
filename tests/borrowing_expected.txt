@@ -1,0 +1,10 @@
+OK
+OK
+OK
+OK due on day 14
+B1|BOOK|ON_LOAN|S1
+B2|BOOK|AVAILABLE
+ERROR B1 is on loan
+OK due on day 14
+B1|Java Programming|14
+B2|Data Structures|14

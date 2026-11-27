@@ -1,0 +1,8 @@
+OK
+OK
+OK due on day 14
+OK today is day 16
+B1|S1|2|4
+OK fine 4
+ERROR B1 is not on loan
+B1|BOOK|AVAILABLE
