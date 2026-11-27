@@ -1,11 +1,12 @@
-import java.util.*;
+import java.util.List;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
         Library library = new Library();
         Scanner sc = new Scanner(System.in);
 
-        // Read commands until input ends
+        // read commands
         while (sc.hasNextLine()) {
             String line = sc.nextLine();
             if (line.trim().isEmpty()) {
@@ -21,7 +22,7 @@ public class Main {
         sc.close();
     }
 
-    // Execute one command
+    // execute command
     private static void execute(Library library, String line) {
 
         String[] parts = line.split("\\|", -1);
@@ -30,7 +31,7 @@ public class Main {
 
         switch (command) {
 
-            // Add a book
+            // add book
             case "ADD_BOOK": {
                 Book book = new Book(parts[1],parts[2],parts[3]);
                 library.addItem(book);
@@ -38,7 +39,7 @@ public class Main {
                 break;
             }
 
-            // Add a magazine
+            // add magazine
             case "ADD_MAGAZINE": {
                 Magazine magazine = new Magazine(parts[1],parts[2],parts[3]);
                 library.addItem(magazine);
@@ -46,7 +47,7 @@ public class Main {
                 break;
             }
 
-            // Add a reference book
+            // add reference book
             case "ADD_REFERENCE": {
                 ReferenceBook reference = new ReferenceBook(parts[1],parts[2],parts[3]);
                 library.addItem(reference);
@@ -54,7 +55,7 @@ public class Main {
                 break;
             }
 
-            // Add a member
+            // add member
             case "ADD_MEMBER": {
                 String id = parts[1];
                 String name = parts[2];
@@ -82,21 +83,21 @@ public class Main {
                 break;
             }
 
-            // Borrow an item
+            // borrow item
             case "BORROW": {
                 int dueDay = library.borrow(parts[1],parts[2]);
                 System.out.println("OK due on day " + dueDay);
                 break;
             }
 
-            // Return an item
+            // return item
             case "RETURN": {
                 int fine = library.returnItem(parts[1]);
                 System.out.println("OK fine " + fine);
                 break;
             }
 
-            // Advance simulated time
+            // advance day
             case "ADVANCE": {
                 int days = Integer.parseInt(parts[1]);
                 int today = library.advance(days);
@@ -104,7 +105,7 @@ public class Main {
                 break;
             }
 
-            // Search items by title
+            // search items
             case "SEARCH": {
                 List<LibraryItem> results =
                     library.search(parts[1]);
@@ -119,7 +120,7 @@ public class Main {
                 break;
             }
 
-            // Show current loans of a member
+            // show current loans of member
             case "LOANS": {
                 List<Loan> results =
                     library.loansOf(parts[1]);
@@ -128,19 +129,13 @@ public class Main {
                 }
                 else {
                     for (Loan loan : results) {
-
-                        System.out.println(
-                            loan.getItem().getId() + "|" +
-                            loan.getItem().getTitle() + "|" +
-                            loan.getDueDay()
-                        );
+                        System.out.println(loan.getItem().getId() + "|" +loan.getItem().getTitle() + "|" +loan.getDueDay());
                     }
                 }
-
                 break;
             }
 
-            // Show all overdue loans
+            // show overdue loans
             case "OVERDUE": {
                 List<Loan> results = library.overdueLoans();
                 if (results.isEmpty()) {
@@ -148,20 +143,13 @@ public class Main {
                 }
                 else {
                     for (Loan loan : results) {
-
-                        System.out.println(
-                            loan.getItem().getId() + "|" +
-                            loan.getMember().getId() + "|" +
-                            loan.getDaysLate(library.getToday()) + "|" +
-                            loan.getFine(library.getToday())
-                        );
+                        System.out.println(loan.getItem().getId() + "|" +loan.getMember().getId() + "|" +loan.getDaysLate(library.getToday()) + "|" +loan.getFine(library.getToday()));
                     }
                 }
-
                 break;
             }
 
-            // Show complete inventory
+            // show complete inventory
             case "INVENTORY": {
                 List<LibraryItem> results = library.inventory();
                 if (results.isEmpty()) {
@@ -169,31 +157,25 @@ public class Main {
                 }
                 else {
                     for (LibraryItem item : results) {
-
                         String status;
-
                         if (!(item instanceof Borrowable)) {
                             status = "NOT_BORROWABLE";
                         }
                         else {
                             Loan loan =
                                 library.getLoanForItem(item.getId());
-
                             if (loan == null) {
                                 status = "AVAILABLE";
                             }
                             else {
-                                status = "ON_LOAN|" +
-                                    loan.getMember().getId();
+                                status = "ON_LOAN|" + loan.getMember().getId();
                             }
                         }
-
                         System.out.println(item.getId() + "|" +item.getType() + "|" +status);
                     }
                 }
                 break;
             }
-
             default:
                 System.out.println("ERROR Unknown command");
         }

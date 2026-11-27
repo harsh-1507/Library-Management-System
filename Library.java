@@ -1,4 +1,8 @@
-import java.util.*;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Comparator;
 
 public class Library {
     private Map<String, LibraryItem> items;
@@ -6,7 +10,7 @@ public class Library {
     private List<Loan> loans;
     private int today;
 
-    // Constructor
+    // constructor
     public Library() {
         items = new HashMap<>();
         members = new HashMap<>();
@@ -14,48 +18,39 @@ public class Library {
         today = 0;
     }
 
-    // Add an item to the library
+    // add item in library
     public void addItem(LibraryItem item) {
         items.put(item.getId(), item);
     }
 
-    // Add a member to the library
+    // add member in library
     public void addMember(Member member) {
         members.put(member.getId(), member);
     }
 
-    // Borrow an item
+    // borrow an item
     public int borrow(String memberId, String itemId) {
-
-        // Check whether member exists
         Member member = members.get(memberId);
+        if (member == null) {throw new MemberNotFoundException("member " + memberId + " not found");}
 
-        if (member == null) {
-            throw new MemberNotFoundException(
-                    "member " + memberId + " not found");
-        }
-
-        // Check whether item exists
+        
         LibraryItem item = items.get(itemId);
 
         if (item == null) {
-            throw new ItemNotFoundException(
-                    "item " + itemId + " not found");
+            throw new ItemNotFoundException("item " + itemId + " not found");
         }
 
-        // Check whether item can be borrowed
+        // check item can be borrowed or not
         if (!(item instanceof Borrowable)) {
-            throw new ItemNotAvailableException(
-                    itemId + " cannot be borrowed");
+            throw new ItemNotAvailableException(itemId + " cannot be borrowed");
         }
 
-        // Check whether item is already on loan
+        // check whether item is already on loan
         if (getLoanForItem(itemId) != null) {
-            throw new ItemNotAvailableException(
-                    itemId + " is on loan");
+            throw new ItemNotAvailableException(itemId + " is on loan");
         }
 
-        // Count current loans of this member
+        // count current loans of this member
         int count = 0;
 
         for (Loan loan : loans) {
@@ -64,51 +59,47 @@ public class Library {
             }
         }
 
-        // Check borrowing limit
+        // check borrowing limit
         if (count >= member.getMaxItems()) {
-            throw new BorrowLimitExceededException(
-                    memberId + " has reached the limit of "
-                            + member.getMaxItems());
+            throw new BorrowLimitExceededException(memberId + " has reached the limit of "+ member.getMaxItems());
         }
 
-        // Create and store the loan
+        // create and store the loan
         Loan loan = new Loan(item, member, today);
         loans.add(loan);
 
         return loan.getDueDay();
     }
 
-    // Return an item and calculate its fine
+    // return an item and calculate fine
     public int returnItem(String itemId) {
 
         Loan foundLoan = getLoanForItem(itemId);
 
         if (foundLoan == null) {
-            // Check whether the item exists
+            
             if (!items.containsKey(itemId)) {
-                throw new ItemNotFoundException(
-                        "item " + itemId + " not found");
+                throw new ItemNotFoundException("item " + itemId + " not found");
             }
 
-            throw new ItemNotOnLoanException(
-                    itemId + " is not on loan");
+            throw new ItemNotOnLoanException(itemId + " is not on loan");
         }
 
         int fine = foundLoan.getFine(today);
 
-        // Remove the loan after returning the item
+        // remove the loan after returning the item
         loans.remove(foundLoan);
 
         return fine;
     }
 
-    // Move the library's simulated time forward
+    // move library days
     public int advance(int days) {
         today += days;
         return today;
     }
 
-    // Search items by title (case-insensitive)
+    // search item by title
     public List<LibraryItem> search(String text) {
 
         List<LibraryItem> result = new ArrayList<>();
@@ -119,14 +110,12 @@ public class Library {
             }
         }
 
-        // Sort by title
-        result.sort(
-                Comparator.comparing(LibraryItem::getTitle));
-
+        // sort by title
+        result.sort(Comparator.comparing(LibraryItem::getTitle));
         return result;
     }
 
-    // Get all current loans of a member
+    // get all current loans of a member
     public List<Loan> loansOf(String memberId) {
 
         if (!members.containsKey(memberId)) {
@@ -142,40 +131,33 @@ public class Library {
             }
         }
 
-        // Sort by due day, then item ID
+        // sort by due day first,then item id
         result.sort(Comparator.comparingInt(Loan::getDueDay).thenComparing(loan -> loan.getItem().getId()));
-
         return result;
     }
 
-    // Get all overdue loans
+    // get all overdue loans
     public List<Loan> overdueLoans() {
-
         List<Loan> result = new ArrayList<>();
-
         for (Loan loan : loans) {
             if (loan.isOverdue(today)) {
                 result.add(loan);
             }
         }
 
-        // Most days late first, then item ID
+        // sort
         result.sort(Comparator.comparingInt((Loan loan) -> loan.getDaysLate(today)).reversed().thenComparing(loan -> loan.getItem().getId()));
         return result;
     }
 
-    // Get all items sorted by item ID
+    // get all items sorted by item id
     public List<LibraryItem> inventory() {
-
         List<LibraryItem> result = new ArrayList<>(items.values());
-
-        result.sort(
-                Comparator.comparing(LibraryItem::getId));
-
+        result.sort(Comparator.comparing(LibraryItem::getId));
         return result;
     }
 
-    // Find the active loan for an item
+    // find loan for an item
     public Loan getLoanForItem(String itemId) {
 
         for (Loan loan : loans) {
@@ -187,7 +169,7 @@ public class Library {
         return null;
     }
 
-    // Get current simulated day
+    // get current day
     public int getToday() {
         return today;
     }
