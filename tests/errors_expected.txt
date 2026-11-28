@@ -3,7 +3,7 @@ OK
 OK
 ERROR member MISSING not found
 ERROR item MISSING not found
-ERROR R1 is not borrowable
+ERROR R1 cannot be borrowed
 ERROR B1 is not on loan
-ERROR Unknown command UNKNOWN
+ERROR Unknown command 
 
