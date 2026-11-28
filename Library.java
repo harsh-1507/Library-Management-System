@@ -119,8 +119,7 @@ public class Library {
     public List<Loan> loansOf(String memberId) {
 
         if (!members.containsKey(memberId)) {
-            throw new MemberNotFoundException(
-                    "member " + memberId + " not found");
+            throw new MemberNotFoundException("member " + memberId + " not found");
         }
 
         List<Loan> result = new ArrayList<>();
