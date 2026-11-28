@@ -1,6 +1,6 @@
 # Library Management System
 
-A Java-based Library Management System developed as a capstone project. The application manages library items, members, borrowing operations, returns, overdue loans, and fines through a command-line interface.
+A Java-based Library Management System developed as a capstone project. The application manages library items, members, borrowing operations, returns, overdue loans, and fines through a command-line interface (CLI).
 
 The project demonstrates core Object-Oriented Programming concepts in Java, including **abstraction, inheritance, interfaces, encapsulation, polymorphism, and exception handling**.
 
@@ -17,6 +17,7 @@ The project demonstrates core Object-Oriented Programming concepts in Java, incl
 - Generate overdue loan reports.
 - Display complete library inventory.
 - Handle errors using custom exceptions.
+- Test functionality using predefined test cases.
 
 ## Tech Stack
 
@@ -43,6 +44,20 @@ Library-Management-System/
 ├── ReferenceBook.java
 ├── Staff.java
 ├── Student.java
+│
+├── tests/
+│   ├── sample.txt
+│   ├── sample_expected.txt
+│   ├── borrowing.txt
+│   ├── borrowing_expected.txt
+│   ├── returning.txt
+│   ├── returning_expected.txt
+│   ├── limits.txt
+│   ├── limits_expected.txt
+│   ├── errors.txt
+│   ├── errors_expected.txt
+│   ├── reports.txt
+│   └── reports_expected.txt
 │
 ├── BC2025038_UML.pdf
 ├── README.md
@@ -87,13 +102,13 @@ It stores:
 - The borrowing day.
 - The due day.
 
-The due date is calculated as:
+Due date calculation:
 
 ```text
 Due Day = Borrow Day + Member Loan Period
 ```
 
-The fine is calculated as:
+Fine calculation:
 
 ```text
 Fine = Days Late × Item Fine Rate
@@ -179,6 +194,7 @@ Report formats:
 - **INVENTORY:** `itemId|TYPE|status`
 
 Inventory statuses:
+
 - `AVAILABLE`
 - `ON_LOAN|memberId`
 - `NOT_BORROWABLE`
@@ -207,27 +223,102 @@ ERROR <message>
 
 The application continues processing subsequent commands after an error.
 
-## How to Compile and Run
+## Testing
+
+The project includes six test cases to verify the functionality of the Library Management System.
+
+Each test has:
+- An input file (`.txt`) containing commands.
+- A corresponding expected-output file (`_expected.txt`) containing the correct output.
+
+### Test Cases
+
+| Test Case | Input File | What It Tests |
+|---|---|---|
+| Sample | `sample.txt` | Complete sample execution |
+| Borrowing | `borrowing.txt` | Successful borrowing and item availability |
+| Returning | `returning.txt` | Returning items and fine calculation |
+| Limits | `limits.txt` | Borrowing limits for Student, Staff, and Faculty |
+| Errors | `errors.txt` | Invalid IDs and invalid operations |
+| Reports | `reports.txt` | SEARCH, LOANS, OVERDUE, and INVENTORY |
+
+### Running Tests in Windows Terminal
+
+First, open Windows Terminal in the project root directory.
+
+#### 1. Compile the Project
+
+Use the following command in both PowerShell and CMD:
+
+```bash
+javac -d out *.java
+```
+
+#### 2. Run an Individual Test
+
+**PowerShell:**
+
+```powershell
+Get-Content tests\borrowing.txt | java -cp out Main
+```
+
+**Command Prompt (CMD):**
+
+```cmd
+java -cp out Main < tests\borrowing.txt
+```
+
+Replace `borrowing` with `sample`, `returning`, `limits`, `errors`, or `reports` to run another test.
+
+#### 3. Save Actual Output
+
+**PowerShell:**
+
+```powershell
+Get-Content tests\borrowing.txt | java -cp out Main | Set-Content actual.txt
+```
+
+**Command Prompt (CMD):**
+
+```cmd
+java -cp out Main < tests\borrowing.txt > actual.txt
+```
+
+#### 4. Compare Actual and Expected Output
+
+**PowerShell:**
+
+```powershell
+Compare-Object (Get-Content tests\borrowing_expected.txt) (Get-Content actual.txt)
+```
+
+**Command Prompt (CMD):**
+
+```cmd
+fc tests\borrowing_expected.txt actual.txt
+```
+
+- No differences means the actual and expected outputs match.
+- If differences are displayed, the outputs do not match.
+
+Repeat the process for other test cases by changing the filenames.
+
+## How to Compile and Run Manually
 
 ### Prerequisites
 
 - Java Development Kit (JDK)
 - Visual Studio Code or another Java-compatible editor
-- Terminal or command prompt
+- Windows Terminal
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/harsh-1507/Library-Management-System.git
-```
-
-```bash
 cd Library-Management-System
 ```
 
 ### 2. Compile the Project
-
-The Java source files are currently located in the project root directory.
 
 ```bash
 javac -d out *.java
@@ -275,8 +366,8 @@ B1|BOOK|AVAILABLE
 
 ## Project Objectives
 
-This project aims to apply object-oriented programming principles to a practical library management scenario. It also provides experience with Java collections, custom exception handling, command parsing, sorting, and managing relationships between objects.
+This project aims to apply object-oriented programming principles to a practical library management scenario. It also provides experience with Java collections, custom exception handling, command parsing, sorting, testing, and managing relationships between objects.
 
 ---
 
-Made by : Harsh Lotiya
+**Made by: Harsh Lotiya**

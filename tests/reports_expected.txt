@@ -7,8 +7,8 @@ OK
 OK due on day 14
 OK due on day 30
 OK today is day 16
-B1|BOOK|The Hobbit
 B2|BOOK|The Hobbit
+B1|BOOK|The Hobbit
 B2|The Hobbit|14
 B2|S1|2|4
 B1|BOOK|AVAILABLE

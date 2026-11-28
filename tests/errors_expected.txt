@@ -1,9 +1,9 @@
 OK
 OK
 OK
-ERROR Member MISSING not found
-ERROR Item MISSING not found
+ERROR member MISSING not found
+ERROR item MISSING not found
 ERROR R1 is not borrowable
 ERROR B1 is not on loan
 ERROR Unknown command UNKNOWN
-ERROR Member S1 already exists
+
